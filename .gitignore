@@ -6,3 +6,7 @@ env/
 .env
 .DS_Store
 Thumbs.db
+
+# Local data files for the Habit Tracker
+python-habit-tracker/habits.json
+python-habit-tracker/habits.json.tmp
