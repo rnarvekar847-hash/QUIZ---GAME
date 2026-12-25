@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="A simple five-question quiz game.">
+  <title>QuizSprint — Quick Quiz Game</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="QuizSprint home">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>Quiz<span class="brand-accent">Sprint</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> MINI KNOWLEDGE CHALLENGE</span>
+    </header>
+
+    <main>
+      <section id="welcome-screen" class="screen welcome-screen" aria-labelledby="welcome-title">
+        <div class="intro-copy">
+          <p class="eyebrow">THINK FAST. LEARN SOMETHING.</p>
+          <h1 id="welcome-title">A little quiz.<br><span>A lot of fun.</span></h1>
+          <p class="intro-description">Five quick questions on computers and technology. Pick your answers, build your score, and check your result.</p>
+          <div class="feature-row" aria-label="Quiz details">
+            <span>✦ 5 questions</span>
+            <span>◷ 2–3 minutes</span>
+            <span>＋10 / −5 points</span>
+          </div>
+        </div>
+
+        <div class="start-card">
+          <div class="card-icon" aria-hidden="true">✧</div>
+          <p class="eyebrow">READY WHEN YOU ARE</p>
+          <h2>Enter the game</h2>
+          <form id="start-form" novalidate>
+            <label for="player-name">Your name</label>
+            <input id="player-name" name="playerName" type="text" maxlength="24" placeholder="e.g. Alex" autocomplete="given-name" required>
+            <p id="name-error" class="field-error" role="alert"></p>
+            <button class="button button-primary button-full" type="submit">Start quiz <span aria-hidden="true">→</span></button>
+          </form>
+          <button id="rules-toggle" class="text-button" type="button" aria-expanded="false" aria-controls="rules-panel">How to play <span aria-hidden="true">＋</span></button>
+          <div id="rules-panel" class="rules-panel" hidden>
+            <p>Choose one answer for each question. A correct answer earns <strong>10 points</strong>; a wrong answer loses <strong>5 points</strong>. Your accuracy is based on the number of correct answers. You can review your result at the end.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="screen quiz-screen" aria-labelledby="question-title" hidden>
+        <div class="quiz-heading">
+          <div>
+            <p class="eyebrow">THE CHALLENGE</p>
+            <h1>Let's play, <span id="quiz-player-name">player</span>.</h1>
+          </div>
+          <div class="score-pill" aria-live="polite">
+            <span class="score-label">YOUR SCORE</span>
+            <strong id="live-score">0</strong>
+            <span class="score-unit">PTS</span>
+          </div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-meta">
+            <span id="question-counter">QUESTION 01 / 05</span>
+            <span id="progress-percent">20% COMPLETE</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar">
+            <span id="progress-fill"></span>
+          </div>
+          <h2 id="question-title" class="question-title">Question text goes here</h2>
+          <div id="answer-list" class="answer-list" aria-label="Answer options"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          <div class="question-actions">
+            <span class="keyboard-hint">Choose the best answer.</span>
+            <button id="next-button" class="button button-primary" type="button" disabled>Next question <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <p class="quiz-footnote">Take your time. Your first answer is final.</p>
+      </section>
+
+      <section id="result-screen" class="screen result-screen" aria-labelledby="result-title" hidden>
+        <div class="result-card">
+          <div class="result-symbol" aria-hidden="true">✓</div>
+          <p class="eyebrow">CHALLENGE COMPLETE</p>
+          <h1 id="result-title">Nice work, <span id="result-player-name">player</span>!</h1>
+          <p class="result-subtitle">Here's how you did in this round.</p>
+
+          <div class="final-score-panel">
+            <span>FINAL SCORE</span>
+            <strong id="final-score">0</strong>
+            <small>POINTS</small>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box"><strong id="correct-count">0</strong><span>Correct</span></div>
+            <div class="stat-box"><strong id="wrong-count">0</strong><span>Wrong</span></div>
+            <div class="stat-box"><strong id="accuracy-value">0%</strong><span>Accuracy</span></div>
+          </div>
+          <p id="result-message" class="result-message"></p>
+          <div class="result-actions">
+            <button id="play-again-button" class="button button-primary" type="button">Play again <span aria-hidden="true">↻</span></button>
+            <button id="change-player-button" class="button button-secondary" type="button">Change player</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Made for curious minds.</span>
+      <span>QuizSprint <span aria-hidden="true">·</span> Version 1.0</span>
+    </footer>
+  </div>
+</body>
+</html>
