@@ -1,56 +1,43 @@
-# Python Quiz Game 🎯
+# Python Learning Projects
 
-A beginner-friendly command-line quiz game built with Python. Enter your name, answer five multiple-choice questions, earn points, and see your final score.
+This repository contains hands-on projects built while learning Python and programming.
 
-## Features
+## Projects
 
-- Main menu with **Start Quiz**, **Instructions**, and **Quit** options.
-- Five multiple-choice questions.
-- **+10 points** for each correct answer.
-- **-5 points** for each wrong answer.
-- Input validation: invalid answers do not reduce your score.
-- Final results show correct answers, wrong answers, accuracy, and total score.
-- Option to play again.
+### 1. Python Quiz Game
 
-## Requirements
+A beginner-friendly command-line quiz with five multiple-choice questions, input validation, replay support, and a score summary.
 
-- Python 3.8 or newer
-- No third-party packages are required.
+Run it from the repository root:
 
-## How to run
+```bash
+python quiz_game.py
+```
 
-1. Download or clone this repository.
-2. Open a terminal in the project folder.
-3. Run:
+### 2. Python Habit Tracker
 
-   ```bash
-   python quiz_game.py
-   ```
+A command-line habit tracker with JSON persistence, habit completion history, active streak calculations, and a seven-option menu.
 
-   On some Windows installations, use:
+- [Open the Habit Tracker project folder](python-habit-tracker/)
+- [Read the Habit Tracker instructions](python-habit-tracker/README.md)
 
-   ```bash
-   py quiz_game.py
-   ```
+Run it from the repository root:
 
-## How to play
+```bash
+python python-habit-tracker/main.py
+```
 
-1. Enter your player name.
-2. Choose **1** from the menu to start.
-3. Answer each question using **A**, **B**, **C**, or **D**.
-4. Review your score and choose whether to play again.
+To run its automated tests:
 
-## What I practised
+```bash
+cd python-habit-tracker
+python -m unittest discover -s tests -v
+```
 
-This project helped me practise Python functions, lists and dictionaries, loops, conditionals, user input, input validation, string methods, and basic score calculations.
+## Technologies
 
-## Future improvements
+- Python
+- JSON
+- Standard-library modules: `datetime`, `json`, `pathlib`, and `unittest`
 
-- Add more questions and categories.
-- Randomise question order.
-- Save player scores to a file.
-- Add difficulty levels.
-
----
-
-Made as a Python learning project.
+More projects and improvements will be added as I continue learning.
