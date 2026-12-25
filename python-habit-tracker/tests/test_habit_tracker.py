@@ -1,4 +1,4 @@
-""""Automated tests for the Habit Tracker storage and streak logic."""
+"""Automated tests for the Habit Tracker storage and streak logic."""
 
 import tempfile
 import unittest
